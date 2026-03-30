@@ -2,6 +2,8 @@
 
 A responsive, real-time password strength evaluator built with vanilla HTML, CSS, and JavaScript.
 
+🌐 **Live Demo:** [koda-password-checker.vercel.app](https://koda-password-checker.vercel.app/)
+
 ---
 
 ## 🚀 Features
