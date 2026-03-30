@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Koda</title>
+        <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+        <!-- Google Fonts: Montserrat -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+
+        <!-- Background grid overlay -->
+        <div class="bg-grid"></div>
+        <div class="bg-glow"></div>
+
+        <div class="page-wrapper">
+
+            <!-- Header -->
+            <header class="header">
+            <div class="logo-wrap">
+                <img src="assets/logo.png" alt="Koda Logo" class="logo-img" />
+            </div>
+            <p class="header-tagline">
+                <i class="fa-solid fa-shield-halved"></i>
+                Real-time password security analysis
+            </p>
+            </header>
+
+            <!-- Main Card -->
+            <main class="card">
+
+            <!-- Card Header -->
+            <div class="card-header">
+                <div class="card-icon">
+                <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                <h1 class="card-title">Password Checker</h1>
+                <p class="card-subtitle">Test the strength of your password instantly</p>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <label class="input-label" for="password-input">
+                <i class="fa-solid fa-lock"></i>
+                Enter your password
+                </label>
+                <div class="input-wrapper">
+                <input
+                    type="password"
+                    id="password-input"
+                    class="password-input"
+                    placeholder="Type your password here…"
+                    autocomplete="new-password"
+                    spellcheck="false"
+                />
+                <button class="toggle-btn" id="toggle-btn" aria-label="Toggle password visibility" title="Show/hide password">
+                    <i class="fa-solid fa-eye" id="toggle-icon"></i>
+                </button>
+                </div>
+            </div>
+
+            <!-- Strength Meter -->
+            <div class="meter-section" id="meter-section" aria-live="polite">
+                <div class="meter-header">
+                <span class="meter-label">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Strength
+                </span>
+                <span class="meter-badge" id="meter-badge">—</span>
+                </div>
+                <div class="meter-track">
+                <div class="meter-bar" id="meter-bar"></div>
+                </div>
+                <!-- Segment ticks -->
+                <div class="meter-ticks">
+                <span>Weak</span>
+                <span>Fair</span>
+                <span>Good</span>
+                <span>Strong</span>
+                </div>
+            </div>
+
+            <!-- Criteria Checklist -->
+            <div class="criteria-section">
+                <p class="criteria-heading">
+                <i class="fa-solid fa-list-check"></i>
+                Requirements
+                </p>
+                <ul class="criteria-list" id="criteria-list">
+                <li class="criterion" id="crit-length" data-met="false">
+                    <span class="crit-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+                    <span>At least 8 characters</span>
+                </li>
+                <li class="criterion" id="crit-upper" data-met="false">
+                    <span class="crit-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+                    <span>Uppercase letter (A–Z)</span>
+                </li>
+                <li class="criterion" id="crit-lower" data-met="false">
+                    <span class="crit-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+                    <span>Lowercase letter (a–z)</span>
+                </li>
+                <li class="criterion" id="crit-number" data-met="false">
+                    <span class="crit-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+                    <span>At least one number (0–9)</span>
+                </li>
+                <li class="criterion" id="crit-special" data-met="false">
+                    <span class="crit-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+                    <span>Special character (!@#$%…)</span>
+                </li>
+                </ul>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions-section" id="suggestions-section">
+                <p class="suggestions-heading">
+                <i class="fa-solid fa-lightbulb"></i>
+                Suggestions
+                </p>
+                <ul class="suggestions-list" id="suggestions-list">
+                <li class="suggestion-item">Start typing to receive personalised suggestions.</li>
+                </ul>
+            </div>
+
+            <!-- Score display -->
+            <div class="score-row" id="score-row">
+                <div class="score-pill">
+                <i class="fa-solid fa-star"></i>
+                <span>Score: <strong id="score-value">0</strong> / 5</span>
+                </div>
+                <div class="score-pill" id="char-count-pill">
+                <i class="fa-solid fa-text-width"></i>
+                <span id="char-count">0 characters</span>
+                </div>
+            </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+            <p>
+                <i class="fa-solid fa-circle-info"></i>
+                Koda never stores or transmits your password. All checks run locally in your browser.
+            </p>
+            </footer>
+
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
